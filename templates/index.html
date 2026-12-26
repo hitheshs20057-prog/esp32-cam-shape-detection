@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESP32-CAM Shape Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+        header {
+            background: #172338;
+            padding: 22px;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+        .camera {
+            background: #1d293b;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        img {
+            width: 100%;
+            max-width: 850px;
+            border-radius: 8px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .card {
+            flex: 1;
+            min-width: 220px;
+            background: #1d293b;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .label {
+            color: #9caec5;
+            font-size: 15px;
+        }
+        .value {
+            margin-top: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #36d399;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #9caec5;
+        }
+    </style>
+</head>
+<body>
+<header>
+    ESP32-CAM Shape Detection
+</header>
+<div class="container">
+    <div class="camera">
+        <h2>Live Camera Feed</h2>
+        <img src="/video_feed">
+    </div>
+    <div class="cards">
+        <div class="card">
+            <div class="label">
+                Camera Status
+            </div>
+            <div class="value" id="status">
+                Connecting...
+            </div>
+        </div>
+        <div class="card">
+            <div class="label">
+                Detected Shapes
+            </div>
+            <div class="value" id="shape">
+                Waiting...
+            </div>
+        </div>
+        <div class="card">
+            <div class="label">
+                Camera IP
+            </div>
+            <div class="value">
+                {{ camera_ip }}
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    ESP32-CAM | Python | OpenCV | Flask
+</footer>
+<script>
+    async function updateStatus() {
+        try {
+            const response = await fetch("/status");
+            const data = await response.json();
+            document.getElementById("status").innerText =
+                data.camera;
+            document.getElementById("shape").innerText =
+                data.shape;
+        }
+        catch (error) {
+            document.getElementById("status").innerText =
+                "Disconnected";
+        }
+    }
+    setInterval(updateStatus, 1000);
+    updateStatus();
+</script>
+</body>
+</html>
